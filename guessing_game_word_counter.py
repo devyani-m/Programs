@@ -13,14 +13,10 @@ def get_int(prompt, low, high):
             print(f"  Number must be between {low} and {high}.")
         else:
             return int(text)
-
-
-# ---------- Guessing game ----------
-
+          
 def calculate_score(attempts):
     """Scoring rule: 100 points, minus 10 for every extra attempt (min 0)."""
     return max(0, 100 - 10 * (attempts - 1))
-
 
 def play_game():
     secret = random.randint(1, 100)  # picked ONCE per game
@@ -39,9 +35,6 @@ def play_game():
             print(f"Attempts: {attempts} | Score: {calculate_score(attempts)}/100")
             return
 
-
-# ---------- Word counter ----------
-
 def count_words(text, ignore_common=False):
     """Return a dict of {word: count} from a block of text."""
     counts = {}
@@ -51,7 +44,6 @@ def count_words(text, ignore_common=False):
             continue
         counts[word] = counts.get(word, 0) + 1
     return counts
-
 
 def run_word_counter():
     filename = input("\nText file name (e.g. sample.txt): ").strip()
@@ -80,9 +72,6 @@ def run_word_counter():
     print("Top 10 words:")
     for position, (word, count) in enumerate(ranked[:10], start=1):
         print(f"  {position}. {word}: {count}")
-
-
-# ---------- Main menu ----------
 
 def main():
     print("=== Guessing Game & Word Counter ===")
