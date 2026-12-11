@@ -1,10 +1,4 @@
-
-
-# Fixed example rates (1 USD = x). Update these as needed.
 CURRENCY_RATES = {"USD": 1.0, "EUR": 0.92, "GBP": 0.79, "INR": 83.0}
-
-
-# ---------- Input helpers (while loops for validation) ----------
 
 def get_number(prompt):
     """Keep asking until the user enters a valid number."""
@@ -15,7 +9,6 @@ def get_number(prompt):
         except ValueError:
             print("  Invalid number. Please try again.")
 
-
 def get_choice(prompt, valid_options):
     """Keep asking until the user enters one of the valid options."""
     while True:
@@ -23,50 +16,36 @@ def get_choice(prompt, valid_options):
         if choice in valid_options:
             return choice
         print(f"  Please choose one of: {', '.join(valid_options)}")
-
-
-# ---------- Calculation functions (each does one job) ----------
-
+        
 def add(a, b):
     return a + b
-
 
 def subtract(a, b):
     return a - b
 
-
 def multiply(a, b):
     return a * b
-
 
 def divide(a, b):
     if b == 0:
         return None  # signals an error to the caller
     return a / b
 
-
 def km_to_miles(km):
     return km * 0.621371
-
 
 def miles_to_km(miles):
     return miles / 0.621371
 
-
 def celsius_to_fahrenheit(c):
     return c * 9 / 5 + 32
-
 
 def fahrenheit_to_celsius(f):
     return (f - 32) * 5 / 9
 
-
 def convert_currency(amount, from_cur, to_cur):
     in_usd = amount / CURRENCY_RATES[from_cur]
     return in_usd * CURRENCY_RATES[to_cur]
-
-
-# ---------- Menu actions ----------
 
 def run_arithmetic():
     print("\n-- Arithmetic --")
@@ -88,7 +67,6 @@ def run_arithmetic():
     else:
         print(f"Result: {a} {op} {b} = {result:g}")
 
-
 def run_unit_conversion():
     print("\n-- Unit Conversion --")
     print("1. Kilometers to miles")
@@ -107,7 +85,6 @@ def run_unit_conversion():
     else:
         print(f"{value:g} °F = {fahrenheit_to_celsius(value):.2f} °C")
 
-
 def run_currency_conversion():
     print("\n-- Currency Conversion --")
     codes = list(CURRENCY_RATES)
@@ -118,9 +95,6 @@ def run_currency_conversion():
     result = convert_currency(amount, from_cur, to_cur)
     print(f"{amount:g} {from_cur} = {result:.2f} {to_cur}")
     print("(Rates are fixed examples, not live.)")
-
-
-# ---------- Main loop ----------
 
 def main():
     print("=== Calculator & Unit Converter ===")
@@ -140,7 +114,6 @@ def main():
         else:
             print("Goodbye!")
             break
-
 
 if __name__ == "__main__":
     main()
